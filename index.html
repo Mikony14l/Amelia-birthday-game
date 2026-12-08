@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lax Lax's Birthday Quest 💜</title>
+<style>
+:root{--ink:#17254d;--purple:#7868d8;--lilac:#e8e2ff;--teal:#baf3e9;--navy:#17254d;--pink:#ffd9ee}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#d9fff6,transparent 32%),radial-gradient(circle at 90% 10%,#e7ddff,transparent 35%),linear-gradient(135deg,#b9eee8,#d9d5ff 55%,#e8e9ff);padding:22px;display:grid;place-items:center}
+main{width:min(760px,100%);background:#ffffffed;border:1px solid #fff;border-radius:28px;padding:clamp(20px,5vw,42px);box-shadow:0 20px 60px #29316b22;position:relative;overflow:hidden}
+main:before{content:"✦  ✧  ✦";position:absolute;top:14px;right:20px;color:#b5a9ef;font-size:22px;letter-spacing:8px}
+.logo{font-size:clamp(42px,8vw,72px);margin:10px 0}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:800;color:#7868d8}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.12;margin:12px 0;color:var(--navy)}
+h2{font-size:clamp(21px,4vw,30px);margin:12px 0}
+p{line-height:1.65}
+.sub{color:#5d6383;max-width:560px;margin:12px auto}
+.center{text-align:center}
+.btn{border:0;border-radius:14px;padding:14px 20px;background:var(--purple);color:white;font-size:16px;font-weight:750;cursor:pointer;box-shadow:0 5px 0 #5949b3;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #5949b3}
+.btn.secondary{background:#e8e2ff;color:#37316c;box-shadow:0 4px 0 #c7baf7}
+.btn.ghost{background:#effaf8;color:#285d59;box-shadow:0 4px 0 #b8e4dc}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.pill{padding:8px 12px;border-radius:999px;background:#f0edff;font-size:13px;font-weight:700;color:#5d51ad}
+.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:13px;font-weight:800;color:#68638e}
+.track{height:9px;background:#eeeaff;border-radius:99px;overflow:hidden;margin:10px 0 24px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#7d6de0,#63cbbb);border-radius:99px;transition:width .3s}
+.category{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7a69d4;font-weight:850}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.answer{border:2px solid #e6e2fb;background:#faf9ff;color:#29315f;border-radius:16px;padding:16px;text-align:left;font-size:15px;font-weight:700;cursor:pointer;min-height:62px;transition:.15s}
+.answer:hover:not(:disabled){border-color:#9c8ce8;background:#f0edff;transform:translateY(-1px)}
+.answer:disabled{cursor:default}
+.answer.correct{border-color:#49b99d;background:#e4fbf3;color:#226c5c}
+.answer.wrong{border-color:#e59bbd;background:#fff0f7;color:#9b3f69}
+.feedback{min-height:48px;border-radius:14px;padding:12px;background:#f5f2ff;color:#50478f;font-weight:700}
+.meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:#777395;font-size:13px;font-weight:700}
+.timer{font-variant-numeric:tabular-nums}
+.result-score{font-size:clamp(40px,10vw,76px);font-weight:900;color:#7868d8;line-height:1.1;margin:15px}
+.badge{display:inline-block;border-radius:999px;padding:9px 14px;background:#dffaf2;color:#246b5c;font-weight:850}
+.letter{background:linear-gradient(135deg,#f3efff,#edfffb);border:1px dashed #aaa0e6;border-radius:20px;padding:22px;text-align:left;margin:20px 0}
+.letter p{margin:10px 0}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf{position:absolute;top:-20px;font-size:20px;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+small{color:#8583a1}
+@media(max-width:520px){.answers{grid-template-columns:1fr}main{padding:22px 17px}.answer{min-height:54px}}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<main>
+<section id="welcome" class="center">
+<div class="eyebrow">A tiny quest made with big love</div>
+<div class="logo">🎂💜🗝️</div>
+<h1>Birthday Quest<br><span style="color:#7868d8">for Lax Lax</span></h1>
+<p class="sub">Amelia, your birthday adventure awaits! Complete the quiz, collect points, and unlock your very special birthday letter.</p>
+<div class="pills"><span class="pill">✨ 10 questions</span><span class="pill">💎 Points & streaks</span><span class="pill">🎁 Secret ending</span></div>
+<p><small>Created with love by Lorena & Stana</small></p>
+<div class="actions"><button class="btn" onclick="begin()">Begin the quest →</button></div>
+</section>
+
+<section id="game" class="hidden">
+<div class="topline"><span id="counter">QUESTION 1 / 10</span><span>💎 <span id="points">0</span> points &nbsp;|&nbsp; 🔥 <span id="streak">0</span> streak</span></div>
+<div class="track"><div class="bar" id="bar"></div></div>
+<div class="category" id="category">Friendship</div>
+<h2 id="prompt"></h2>
+<div class="meta"><span>⏳ <span class="timer" id="timer">20</span>s</span><span>Choose your answer</span></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback">Pick the answer that feels right! 💜</div>
+<div class="actions"><button class="btn hidden" id="next" onclick="advance()">Next question →</button></div>
+</section>
+
+<section id="result" class="center hidden">
+<div class="logo" id="resultEmoji">🏆</div>
+<div class="eyebrow">Quest completed</div>
+<h1 id="resultTitle">You did it, Lax Lax!</h1>
+<div class="result-score" id="score">0 / 100</div>
+<div class="badge" id="rank">Birthday Star</div>
+<p class="sub" id="resultText"></p>
+<div class="pills"><span class="pill">Correct answers: <b id="correctCount">0</b></span><span class="pill">Best streak: <b id="bestStreak">0</b></span></div>
+<div class="actions"><button class="btn" onclick="reveal()">Unlock the birthday letter 🎁</button><button class="btn secondary" onclick="restart()">Play again ↻</button></div>
+</section>
+
+<section id="letter" class="center hidden">
+<div class="logo">💌🌷✨</div>
+<div class="eyebrow">Your treasure has been unlocked</div>
+<h1>To our Lax Lax</h1>
+<div class="letter">
+<p><b>Happy Birthday, Amelia!</b></p>
+<p>We hope your life is filled with beautiful moments, endless laughter, amazing memories, and people who love you as much as we do.</p>
+<p>We're so lucky to have you in our lives. Thank you for being YOU — for your kindness, your personality, and all the little things that make you such a special friend.</p>
+<p>May this new chapter bring you everything your heart is hoping for. Never forget how loved and appreciated you are.</p>
+<p><b>With all our love,</b><br>Lorena & Stana 💜</p>
+</div>
+<div class="logo">🎂🎀💜</div>
+<div class="actions"><button class="btn secondary" onclick="restart()">Play the quest again</button></div>
+</section>
+</main>
+
+<script>
+const questions = [
+{cat:"Friendship",q:"What is Amelia's iconic nickname?",a:["Lax Lax","Mimi","Lulu","Princess"],c:0,why:"Lax Lax, obviously! 💜"},
+{cat:"The birthday crew",q:"Who created this birthday quest?",a:["Her teachers","Lorena & Stana","The birthday fairies","Nobody"],c:1,why:"Your two people: Lorena & Stana! 🎀"},
+{cat:"Friendship wisdom",q:"What makes a friendship truly special?",a:["Expensive gifts","Being popular","Love, trust & laughter","Matching outfits only"],c:2,why:"Love, trust, and all the laughter. ✨"},
+{cat:"Birthday magic",q:"What is an essential birthday ingredient?",a:["Cake!","Homework","An exam","Doing chores"],c:0,why:"Cake is always the correct answer. 🎂"},
+{cat:"A little reminder",q:"What do you deserve, Amelia?",a:["More stress","All the happiness in the world","More homework","Nothing special"],c:1,why:"All the happiness in the whole world! 💗"},
+{cat:"Memory lane",q:"What makes a memory unforgettable?",a:["The people in it","The weather","The place alone","The camera"],c:0,why:"It's the people who make it precious. 🌷"},
+{cat:"All about you",q:"What makes you wonderful?",a:["Your kindness","Your personality","Your friendship","All of the above"],c:3,why:"Every single one—and so much more! 💎"},
+{cat:"Secret wish",q:"What should you always remember?",a:["Your homework","How special you are","Your phone charger","The time"],c:1,why:"Never forget how special you are to us. 💌"},
+{cat:"Birthday wishes",q:"What do Lorena & Stana wish for you?",a:["A stressful year","More exams","A beautiful, happy life","More problems"],c:2,why:"A beautiful life filled with happiness! 🌟"},
+{cat:"Final question",q:"One last question: are you loved?",a:["No","Maybe","ABSOLUTELY YES!","I have to think"],c:2,why:"ABSOLUTELY YES! Always and forever as your friends. 💜"}
+];
+let idx=0,score=0,streak=0,best=0,correct=0,locked=false,tick=null,seconds=20;
+function show(id){["welcome","game","result","letter"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function begin(){idx=0;score=0;streak=0;best=0;correct=0;show("game");load()}
+function load(){
+locked=false;seconds=20;
+document.getElementById("counter").textContent=`QUESTION ${idx+1} / ${questions.length}`;
+document.getElementById("points").textContent=score;
+document.getElementById("streak").textContent=streak;
+document.getElementById("bar").style.width=`${idx/questions.length*100}%`;
+document.getElementById("category").textContent=questions[idx].cat;
+document.getElementById("prompt").textContent=questions[idx].q;
+document.getElementById("timer").textContent=seconds;
+document.getElementById("feedback").textContent="Pick the answer that feels right! 💜";
+document.getElementById("next").classList.add("hidden");
+const area=document.getElementById("answers");area.innerHTML="";
+questions[idx].a.forEach((text,n)=>{let b=document.createElement("button");b.className="answer";b.textContent=["A","B","C","D"][n]+"  ·  "+text;b.onclick=()=>choose(n);area.appendChild(b)});
+clearInterval(tick);tick=setInterval(()=>{seconds--;document.getElementById("timer").textContent=seconds;if(seconds<=0){clearInterval(tick);choose(-1)}},1000)
+}
+function choose(n){
+if(locked)return;locked=true;clearInterval(tick);
+const q=questions[idx],buttons=[...document.querySelectorAll(".answer")];
+buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");if(i===n&&n!==q.c)b.classList.add("wrong")});
+if(n===q.c){correct++;streak++;best=Math.max(best,streak);score+=100+seconds*2+Math.min(streak,5)*10;document.getElementById("feedback").textContent="✨ Correct! "+q.why}
+else{streak=0;document.getElementById("feedback").textContent=(n===-1?"⏰ Time's up! ":"💫 Not quite! ")+q.why}
+document.getElementById("points").textContent=score;document.getElementById("streak").textContent=streak;
+document.getElementById("next").textContent=idx===questions.length-1?"See my results 🏆":"Next question →";
+document.getElementById("next").classList.remove("hidden")
+}
+function advance(){idx++;if(idx<questions.length)load();else finish()}
+function finish(){
+clearInterval(tick);show("result");document.getElementById("bar").style.width="100%";
+document.getElementById("score").textContent=score+" pts";
+document.getElementById("correctCount").textContent=correct+"/10";
+document.getElementById("bestStreak").textContent=best;
+let rank,title,emoji,desc;
+if(correct>=9){rank="✨ Friendship Genius";title="A legendary birthday star!";emoji="👑";desc="You absolutely sparkled through this quest. Amelia, you're a true treasure!"}
+else if(correct>=7){rank="💎 Birthday Superstar";title="You shined so bright!";emoji="🏆";desc="Wonderful job! You collected lots of birthday magic."}
+else if(correct>=4){rank="🌷 Sweet Birthday Soul";title="A lovely quest!";emoji="🌷";desc="You made it to the end—and that's worth celebrating!"}
+else{rank="💜 Precious Birthday Girl";title="The quest is complete!";emoji="🎀";desc="Every score is a win when the birthday girl is this loved."}
+document.getElementById("rank").textContent=rank;document.getElementById("resultTitle").textContent=title;document.getElementById("resultEmoji").textContent=emoji;document.getElementById("resultText").textContent=desc;confetti()
+}
+function reveal(){show("letter");confetti()}
+function restart(){clearInterval(tick);show("welcome")}
+function confetti(){const holder=document.getElementById("confetti");holder.innerHTML="";const symbols=["💜","✨","🎀","💎","🌷","🎉"];for(let i=0;i<45;i++){let e=document.createElement("span");e.className="conf";e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=Math.random()*100+"%";e.style.animationDelay=Math.random()*1.8+"s";holder.appendChild(e)}setTimeout(()=>holder.innerHTML="",4500)}
+</script>
+</body>
+</html>
